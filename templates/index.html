@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Encryptor</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            width: 420px;
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input[type=file],
+        input[type=password] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            border: none;
+            padding: 13px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: .3s;
+            color: white;
+            font-weight: bold;
+        }
+
+        .encrypt {
+            background: #2563eb;
+        }
+
+        .encrypt:hover {
+            background: #1d4ed8;
+        }
+
+        .decrypt {
+            background: #16a34a;
+        }
+
+        .decrypt:hover {
+            background: #15803d;
+        }
+
+        .info {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>🔐 File Encryptor</h2>
+
+    <form enctype="multipart/form-data">
+
+        <label>Faylni tanlang</label>
+        <input type="file" name="file" required>
+
+        <label>Parol</label>
+        <input
+            type="password"
+            name="password"
+            placeholder="Parolni kiriting"
+            required>
+
+        <div class="buttons">
+
+            <button
+                class="encrypt"
+                formaction="/encrypt"
+                formmethod="post">
+                🔒 Shifrlash
+            </button>
+
+            <button
+                class="decrypt"
+                formaction="/decrypt"
+                formmethod="post">
+                🔓 Rasshifrovka
+            </button>
+
+        </div>
+
+    </form>
+
+    <div class="info">
+        Shifrlash va rasshifrovka qilish uchun fayl va parolni kiriting.
+    </div>
+
+</div>
+
+</body>
+</html>
